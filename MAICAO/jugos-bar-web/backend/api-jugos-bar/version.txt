@@ -1,0 +1,2 @@
+API Jugos Bar — versión 2026-11-29 (galería HQ + mensaje sin total).
+IMPORTANTE: sube TODOS los archivos juntos: index.php, lib.php, handlers.php, .htaccess, .user.ini (no mezcles con versiones anteriores).

@@ -1,0 +1,31 @@
+Options -Indexes
+RewriteEngine On
+# Cabecera Authorization (algunos hosting compartidos la eliminan)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+# Archivos y fotos subidas se sirven directo
+RewriteCond %{REQUEST_URI} ^/uploads/ [OR]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+RewriteRule ^ index.php [L,QSA]
+
+# Proteger archivos internos
+<FilesMatch "^(config\.php|config\.example\.php|lib\.php|handlers\.php)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# Límites de subida para fotos en alta calidad (si tu hosting usa PHP como módulo de Apache; si no, se usa .user.ini)
+<IfModule mod_php.c>
+  php_value upload_max_filesize 30M
+  php_value post_max_size 32M
+  php_value memory_limit 768M
+  php_value max_execution_time 120
+</IfModule>
+<IfModule mod_php8.c>
+  php_value upload_max_filesize 30M
+  php_value post_max_size 32M
+  php_value memory_limit 768M
+  php_value max_execution_time 120
+</IfModule>
