@@ -1,0 +1,5 @@
+Tipografía Omnes (licencia comercial, no se puede incluir aquí).
+Si tienes los archivos con licencia, ponlos en esta carpeta con estos nombres y el titular del inicio los usa solo:
+  omnes-light-italic.woff2  (o .otf)   -> Omnes Light Italic
+  omnes-bold.woff2          (o .otf)   -> Omnes Bold
+Si no están, el sitio usa Nunito (muy parecida) mientras tanto.

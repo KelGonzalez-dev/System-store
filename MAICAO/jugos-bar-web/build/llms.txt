@@ -1,0 +1,13 @@
+# Jugos Bar
+
+> Jugos naturales, batidos, sándwiches y platos en Maicao y Uribia (La Guajira, Colombia). Menú con precios por sede y pedidos por WhatsApp.
+
+## Sedes
+- Jugos Bar Boscan: Cl. 6A #13-28, Maicao, La Guajira — WhatsApp +573147662597 — https://jugosbar.com/menu/boscan
+- Jugos Bar Bancos: Cra. 9 #12-23, Maicao, La Guajira — WhatsApp +573012266077 — https://jugosbar.com/menu/bancos
+- Jugos Bar Droguerías: Cl. 15 #13-33, Maicao, La Guajira — WhatsApp +573012266077 — https://jugosbar.com/menu/droguerias
+- Jugos Bar Uribia: Dg. 4 #31-47 (a media cuadra de la plaza), Uribia, La Guajira — WhatsApp +573233421277 — https://jugosbar.com/menu/uribia
+
+## Páginas
+- [Inicio](https://jugosbar.com/): sedes, favoritos, galería y reseñas
+- [Menú por sede](https://jugosbar.com/menu): jugos, batidos, sándwiches y platos con precios
