@@ -1,3 +1,4 @@
+import { Hat } from '../seasons/XmasDecor';
 import { LP, LOGO_VB, MARK_VB, LOGO_CENTER, BRAND } from '../data/brandLogo';
 
 // Logo oficial de Jugos Bar (manual de marca, Pimienta Studio). Los trazados vienen del PDF: no se redibujan ni se deforman.
@@ -23,8 +24,9 @@ const paint = (k, tone) => {
 
 export default function Logo({ className = '', label = 'Jugos Bar', tone = 'auto' }) {
   return (
-    <svg viewBox={LOGO_VB} className={className} role="img" aria-label={label}>
+    <svg viewBox={LOGO_VB} className={className} role="img" aria-label={label} style={{ overflow: 'visible' }}>
       {WORD.map((k) => <path key={k} d={LP[k]} {...paint(k, tone)} />)}
+      <Hat />
     </svg>
   );
 }
@@ -69,8 +71,8 @@ function Pop({ cx, cy, total, delay, children }) {
 export function LogoLoader({ ringRef }) {
   const { cx, cy } = LOGO_CENTER;
   return (
-    <svg viewBox={LOGO_VB} className="ld-svg" role="img" aria-label="Jugos Bar" fill="#fff">
-      <g style={{ '--d': '1.4s', '--fx': '-34px', '--fy': '0px' }} className="ld-in"><path d={LP.J} /></g>
+    <svg viewBox={LOGO_VB} className="ld-svg" role="img" aria-label="Jugos Bar" fill="#fff" style={{ overflow: 'visible' }}>
+      <g style={{ '--d': '1.4s', '--fx': '-34px', '--fy': '0px' }} className="ld-in"><path d={LP.J} /><Hat /></g>
       <g style={{ '--d': '1.48s', '--fx': '-30px', '--fy': '0px' }} className="ld-in"><path d={LP.u} /></g>
       <g style={{ '--d': '1.56s', '--fx': '-26px', '--fy': '0px' }} className="ld-in"><path d={LP.g} /></g>
       <g style={{ '--d': '1.64s', '--fx': '34px', '--fy': '0px' }} className="ld-in"><path d={LP.s} /></g>

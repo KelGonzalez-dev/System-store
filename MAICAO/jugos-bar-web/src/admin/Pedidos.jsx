@@ -96,6 +96,7 @@ export default function Pedidos() {
             <dl className="grid gap-1 text-sm">
               {open.cliente && <div><dt className="inline font-bold">Cliente: </dt><dd className="inline text-fg/75">{open.cliente}</dd></div>}
               {open.telefono && <div><dt className="inline font-bold">Teléfono: </dt><dd className="inline text-fg/75">{open.telefono}</dd></div>}
+              {open.pago && <div><dt className="inline font-bold">Pago: </dt><dd className="inline text-fg/75">{open.pago === 'transferencia' ? 'Transferencia' : 'Efectivo'}</dd></div>}
               {open.direccion && <div><dt className="inline font-bold">Dirección: </dt><dd className="inline text-fg/75">{open.direccion}</dd></div>}
               {open.notas && <div><dt className="inline font-bold">Notas: </dt><dd className="inline text-fg/75">{open.notas}</dd></div>}
             </dl>

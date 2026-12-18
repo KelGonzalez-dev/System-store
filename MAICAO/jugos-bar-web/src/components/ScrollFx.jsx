@@ -44,5 +44,5 @@ export default function ScrollFx() {
     return () => { off(); io.disconnect(); mo.disconnect(); cancelAnimationFrame(raf); };
   }, []);
 
-  return <div ref={bar} aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[120] h-[3px] origin-left scale-x-0 bg-brand rtl:origin-right" style={{ willChange: 'transform' }} />;
+  return <div ref={bar} aria-hidden="true" className="sfx-bar pointer-events-none fixed inset-x-0 top-0 z-[120] h-[3px] origin-left scale-x-0 bg-brand rtl:origin-right" style={{ willChange: 'transform' }} />;
 }

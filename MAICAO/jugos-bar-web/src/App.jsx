@@ -19,6 +19,9 @@ import Steps from './sections/Steps';
 import Galeria from './sections/Galeria';
 import Menu from './pages/Menu';
 import ScrollFx from './components/ScrollFx';
+import MenuZoom from './components/Zoom';
+import Snow from './seasons/Snow';
+import { applySeason } from './seasons/season';
 import Admin from './pages/Admin';
 
 const fromTarget = (h) => {
@@ -42,6 +45,9 @@ function Shell() {
   const [route, setRoute] = useState(parse);
   const [curtain, setCurtain] = useState('idle');
   const pending = useRef(null);
+  const [season, setSeason] = useState(() => document.documentElement.dataset.season || '');
+  const tema = store.config?.raw?.tema;
+  useEffect(() => { setSeason(applySeason(tema)); }, [tema]);
   const onLeave = useCallback(() => document.documentElement.classList.add('ready'), []);
 
   useEffect(() => {
@@ -111,6 +117,8 @@ function Shell() {
         ) : (
           <>
             <ScrollFx />
+            <MenuZoom />
+            <Snow on={season === 'navidad'} />
             <Navbar page={route.page} />
             {route.page === 'home' ? (
               <main>
