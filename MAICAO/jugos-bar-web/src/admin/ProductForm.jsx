@@ -22,7 +22,13 @@ export default function ProductForm({ item, defaultSede, onClose }) {
   const { cats, sedes, saveItem } = useStore();
   const ordered = [...sedes].sort((a, b) => (a.id === defaultSede ? -1 : b.id === defaultSede ? 1 : 0));
   const act = useAct();
-  const [f, setF] = useState(() => (item ? { ...JSON.parse(JSON.stringify(item)), isNew: false, file: null, removeImg: false } : blank(cats, sedes, defaultSede)));
+  // Si el producto no tiene registro en alguna sede (pasa con los productos que solo existen en Boscán), se muestra apagado con precio 0 en vez de romper el formulario
+  const [f, setF] = useState(() => {
+    if (!item) return blank(cats, sedes, defaultSede);
+    const copy = JSON.parse(JSON.stringify(item));
+    copy.avail = Object.fromEntries(sedes.map((s) => [s.id, { on: false, price: 0, ...(copy.avail && copy.avail[s.id]) }]));
+    return { ...copy, isNew: false, file: null, removeImg: false };
+  });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const file = useRef(null);

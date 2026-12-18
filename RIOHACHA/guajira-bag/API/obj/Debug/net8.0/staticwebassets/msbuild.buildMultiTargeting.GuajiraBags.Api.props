@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\GuajiraBags.Api.props" />
-</Project>

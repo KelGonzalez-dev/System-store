@@ -1,5 +1,5 @@
 # robots.txt de Jugos Bar: sitio publico indexable; el panel de administracion no.
-# Generado: 2026-12-04
+# Generado: 2026-12-14
 
 User-agent: *
 Allow: /

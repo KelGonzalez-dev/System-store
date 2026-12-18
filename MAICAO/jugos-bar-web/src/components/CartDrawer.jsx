@@ -13,6 +13,7 @@ export default function CartDrawer() {
   const { t, tr, rich } = useI18n();
   const [name, setName] = useState('');
   const [addr, setAddr] = useState('');
+  const [pago, setPago] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const { sedeOf } = useStore();
@@ -36,6 +37,7 @@ export default function CartDrawer() {
 
   const send = async () => {
     if (!sede || busy) return;
+    if (!pago) { setErr(t('cart.payPick')); return; }
     setErr('');
     setBusy(true);
     // Se abre la pestaña de inmediato (gesto del usuario) para que el navegador no bloquee el popup.
@@ -44,11 +46,12 @@ export default function CartDrawer() {
       const d = await post('/pedidos', {
         sede: cart.sede,
         items: cart.list.map((l) => ({ id: l.item.id, qty: l.qty })),
-        nombre: name.trim(), direccion: addr.trim(), web: '',
+        nombre: name.trim(), direccion: addr.trim(), pago, web: '',
       });
       const url = d.wa_url || waLink(sede, 'Hola, quiero hacer un pedido');
       if (win) { win.opener = null; win.location.href = url; } else window.location.href = url;
       cart.clear();
+      setPago('');
       cart.setOpen(false);
     } catch (e) {
       if (win) win.close();
@@ -98,6 +101,16 @@ export default function CartDrawer() {
         <div className="space-y-3 border-t border-fg/10 px-5 py-5">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t('cart.name')} autoComplete="name" dir="auto" className={field} />
           <input value={addr} onChange={(e) => setAddr(e.target.value)} placeholder={t('cart.addr')} autoComplete="street-address" dir="auto" className={field} />
+          <fieldset>
+            <legend className="mb-2 text-sm font-bold uppercase tracking-widest text-fg/50">{t('cart.pay')}</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {[['efectivo', 'cart.cash', 'M3 7h18v10H3zM12 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM6 10v.01M18 14v.01'], ['transferencia', 'cart.transfer', 'M4 9l8-5 8 5M5 10v7M9.5 10v7M14.5 10v7M19 10v7M3 20h18']].map(([v, k, d]) => (
+                <button key={v} type="button" onClick={() => { setPago(v); setErr(''); }} aria-pressed={pago === v} className={`flex items-center justify-center gap-2 rounded-xl border-2 px-3 py-3 text-sm font-bold transition-colors ${pago === v ? 'border-brand bg-brand text-ink' : 'border-fg/15 bg-fg/5 text-fg hover:border-brand/60'}`}>
+                  <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>{t(k)}
+                </button>
+              ))}
+            </div>
+          </fieldset>
           <div className="flex items-end justify-between pt-1">
             <span className="text-sm font-bold uppercase tracking-widest text-fg/50">{t('cart.total')}</span>
             <span className="font-display text-4xl font-extrabold tabular-nums text-acc">{cop(cart.total)}</span>

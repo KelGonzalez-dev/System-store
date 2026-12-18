@@ -114,6 +114,7 @@ function pedidoPublico(): never
     $nombre = str($b, 'nombre', 0, 80, false);
     $tel = str($b, 'telefono', 0, 20, false);
     $dir = str($b, 'direccion', 0, 200, false);
+    $pago = in_array($b['pago'] ?? '', ['efectivo', 'transferencia'], true) ? $b['pago'] : null;
     $items = $b['items'] ?? null;
     if (!is_array($items) || !$items || count($items) > 40) {
         invalid('items', 'Tu pedido está vacío');
@@ -146,7 +147,11 @@ function pedidoPublico(): never
     $pdo = db();
     $pdo->beginTransaction();
     try {
-        q('INSERT INTO pedidos (sede_id, nombre, telefono, direccion, total) VALUES (?,?,?,?,?)', [$s['id'], $nombre ?: null, $tel ?: null, $dir ?: null, $total]);
+        try {
+            q('INSERT INTO pedidos (sede_id, nombre, telefono, direccion, pago, total) VALUES (?,?,?,?,?,?)', [$s['id'], $nombre ?: null, $tel ?: null, $dir ?: null, $pago, $total]);
+        } catch (Throwable $e) { // la BD aún no tiene la columna "pago": se guarda igual sin ella
+            q('INSERT INTO pedidos (sede_id, nombre, telefono, direccion, total) VALUES (?,?,?,?,?)', [$s['id'], $nombre ?: null, $tel ?: null, $dir ?: null, $total]);
+        }
         $id = lastId();
         foreach ($outItems as $l) {
             q('INSERT INTO pedido_items (pedido_id, producto_id, nombre, precio, cantidad) VALUES (?,?,?,?,?)', [$id, $l['pid'], $l['name'], $l['price'], $l['qty']]);
@@ -159,7 +164,8 @@ function pedidoPublico(): never
     // El mensaje NO lleva precios ni total: el cajero consulta el valor real del pedido #id en el panel.
     $msg = "Hola {$s['nombre']}, quiero hacer un pedido (#$id):\n\n"
         . implode("\n", array_map(fn ($l) => "{$l['qty']}x {$l['name']}", $outItems))
-        . ($nombre ? "\n\nNombre: $nombre" : '') . ($dir ? "\nDirección: $dir" : '');
+        . ($nombre ? "\n\nNombre: $nombre" : '') . ($dir ? "\nDirección: $dir" : '')
+        . ($pago ? "\nMétodo de pago: " . ($pago === 'transferencia' ? 'Transferencia' : 'Efectivo') : '');
     out(['ok' => true, 'codigo' => (string) $id, 'sede' => $sede, 'total' => $total,
         'items' => array_map(fn ($l) => array_diff_key($l, ['pid' => 1]), $outItems),
         'mensaje' => $msg, 'wa_url' => 'https://wa.me/' . $s['whatsapp'] . '?text=' . rawurlencode($msg)], 201);

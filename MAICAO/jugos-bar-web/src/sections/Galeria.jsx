@@ -5,12 +5,14 @@ import Reveal from '../components/Reveal';
 import Photo from '../components/Photo';
 import { Icon } from '../components/Icons';
 import { useI18n } from '../i18n';
+import { ZoomImg } from '../components/Zoom';
 
 function Lightbox({ list, i, onClose, onGo }) {
   const { t, tr } = useI18n();
   const g = list[i];
   const alt = tr(g.alt);
   const sx = useRef(0);
+  const zoomed = useRef(false);
 
   // precarga la foto anterior y la siguiente para que pasar de una a otra sea instantáneo
   useEffect(() => {
@@ -37,12 +39,12 @@ function Lightbox({ list, i, onClose, onGo }) {
   return createPortal(
     <div className="lb fixed inset-0 z-[85] flex items-center justify-center bg-ink/95 p-4" role="dialog" aria-modal="true" aria-label={alt} onClick={onClose}
       onTouchStart={(e) => { sx.current = e.touches[0].clientX; }}
-      onTouchEnd={(e) => { const d = e.changedTouches[0].clientX - sx.current; if (Math.abs(d) > 50) onGo(d < 0 ? 1 : -1); }}>
+      onTouchEnd={(e) => { if (zoomed.current) return; const d = e.changedTouches[0].clientX - sx.current; if (Math.abs(d) > 50) onGo(d < 0 ? 1 : -1); }}>
       <button type="button" onClick={onClose} aria-label={t('gal.close')} className="absolute end-4 top-4 z-10 grid h-12 w-12 place-items-center rounded-full bg-white/10 hover:bg-brand hover:text-ink"><Icon name="close" /></button>
       <button type="button" onClick={(e) => { e.stopPropagation(); onGo(-1); }} aria-label={t('gal.prev')} className="absolute left-3 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 hover:bg-brand hover:text-ink"><Icon name="arrowLeft" flip={false} /></button>
       <button type="button" onClick={(e) => { e.stopPropagation(); onGo(1); }} aria-label={t('gal.next')} className="absolute right-3 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 hover:bg-brand hover:text-ink"><Icon name="arrow" flip={false} /></button>
       <figure key={i} className="lb-img max-h-[86svh] max-w-[min(92vw,1100px)]" onClick={(e) => e.stopPropagation()}>
-        <Photo src={g.srcL || g.src} srcSet={g.srcL && g.w ? `${g.srcL} 2000w, ${g.src} ${g.w}w` : undefined} sizes="(min-width: 1100px) 1100px, 92vw" w={1600} alt={alt} eager className="max-h-[80svh] w-auto max-w-full rounded-3xl" />
+        <ZoomImg key={i} zoomedRef={zoomed} src={g.srcL || g.src} srcSet={g.srcL && g.w ? `${g.srcL} 2000w, ${g.src} ${g.w}w` : undefined} sizes="(min-width: 1100px) 1100px, 92vw" alt={alt} className="max-h-[80svh] w-auto max-w-full rounded-3xl" />
         <figcaption className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center text-sm text-white/70">
           <span>{alt} · {i + 1} / {list.length}</span>
           <a href={g.src} target="_blank" rel="noopener noreferrer" className="font-bold text-brand underline-offset-4 hover:underline">{t('gal.hq')}</a>

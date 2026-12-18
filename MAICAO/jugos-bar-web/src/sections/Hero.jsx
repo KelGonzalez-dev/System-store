@@ -5,6 +5,7 @@ import { link } from '../router';
 import Photo from '../components/Photo';
 import { Icon } from '../components/Icons';
 import { useI18n } from '../i18n';
+import { Garland, HeroBaubles, HeroIcons, XmasIcon } from '../seasons/XmasDecor';
 
 const Item = ({ d, className = '', children }) => (
   <div className={`hero-item ${className}`} style={{ '--d': `${d}ms` }}>{children}</div>
@@ -42,12 +43,15 @@ export default function Hero() {
 
   return (
     <section id="inicio" className="lt-green relative isolate overflow-hidden bg-s1">
+      <Garland />
+      <HeroBaubles />
       <div className="hero-glow absolute inset-0 -z-10" />
 
       <div className="container-x grid min-h-[100svh] items-center gap-10 pb-16 pt-28 lg:grid-cols-12 lg:gap-6 lg:pb-20">
         <div className="lg:col-span-7" data-fade>
           <Item d={150}>
             <span className="chip"><Icon name="pin" className="h-4 w-4 text-acc" />{t('hero.chip')}</span>
+            <span className="chip xm-only ms-2"><XmasIcon kind="tree" className="h-4 w-4" />{t('xm.chip')}</span>
           </Item>
           <Item d={300}>
             <h1 className="hero-omnes mt-6 text-[clamp(3.2rem,16.5vw,5rem)] sm:text-[clamp(3.6rem,9vw,6.6rem)] lg:text-[clamp(3.6rem,7.4vw,7rem)]">
@@ -123,12 +127,6 @@ export default function Hero() {
               ))}
             </div>
 
-            <div className="hero-pop absolute -end-[4%] top-[8%] w-[27%]" style={{ '--d': '1000ms' }}>
-              <div className="animate-floaty aspect-square overflow-hidden rounded-full border-4 border-s1 shadow-[0_0_0_3px_rgb(var(--fg))]">
-                <Photo k="straw" w={320} eager alt={t('hero.altStraw')} className="h-full w-full" />
-              </div>
-            </div>
-
             <div className="hero-pop absolute -end-[3%] bottom-[24%] w-[26%]" style={{ '--d': '1150ms' }}>
               <div className="animate-spin-slow relative aspect-square rounded-full bg-brand text-ink lt:bg-white lt:text-brand-deep">
                 <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full" aria-hidden="true">
@@ -140,6 +138,7 @@ export default function Hero() {
               </div>
             </div>
 
+            <HeroIcons />
             <Slice className="animate-spin-slow absolute -start-[6%] top-[2%] hidden w-[16%] sm:block" />
             <Slice className="animate-floaty2 absolute end-[34%] -top-[5%] hidden w-[10%] sm:block" c1="#ffffff" c2="#e9f6d6" />
           </div>
